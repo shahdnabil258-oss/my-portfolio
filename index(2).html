@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shahd Nabil — Cybersecurity, Digital Forensics and Incident Response portfolio.">
+    <title>Shahd Nabil | Cybersecurity & DFIR Research Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Space Grotesk', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: { noir: { bg: '#060b10', card: '#0d1520', border: '#1e2d3d', rose: '#8b5cf6', amber: '#38bdf8', muted: '#9ca3af' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #070914; color: #f3f4f6; }
+        .forensic-dots { background-size: 28px 28px; background-image: radial-gradient(rgba(139,92,246,.16) 1px, transparent 1px); }
+        ::selection { background: rgba(139,92,246,.35); color: #fff; }
+        .soft-glow { box-shadow: 0 0 42px rgba(139,92,246,.08); }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 w-full z-40 bg-noir-bg/90 backdrop-blur-md border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-noir-rose/10 border border-noir-rose/40 flex items-center justify-center text-noir-rose">
+                    <i class="fa-solid fa-fingerprint"></i>
+                </div>
+                <span class="font-mono font-bold text-lg text-white">SHAHD<span class="text-noir-rose">.DFIR</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-noir-muted">
+                <a href="#about" class="hover:text-noir-rose">Profile</a>
+                <a href="#experience" class="hover:text-noir-rose">Certifications & Exp</a>
+                <a href="#research" class="hover:text-noir-rose">DFIR Research (4)</a>
+                <a href="#arsenal" class="hover:text-noir-rose">Arsenal</a>
+                <a href="#workflow" class="hover:text-noir-rose">Workflow</a>
+                <a href="#contact" class="hover:text-noir-rose">Contact</a>
+            </nav>
+            <button onclick="document.getElementById('cert-modal').classList.remove('hidden');document.getElementById('cert-modal').classList.add('flex')" class="px-3.5 py-2 rounded-lg bg-noir-card border border-noir-border text-xs font-mono text-noir-amber hover:border-noir-amber cursor-pointer">
+                + Add Record
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="pt-28 pb-20 forensic-dots border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-noir-card border border-noir-border mb-6">
+                <span class="w-2 h-2 rounded-full bg-noir-rose animate-pulse"></span>
+                <code class="font-mono text-xs text-noir-rose">shahd@forensics:~# digital_forensics_portfolio --verified</code>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-bold text-white mb-4">
+                Hello, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-noir-rose to-noir-amber">Shahd Nabil</span>
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-medium text-gray-300 mb-6">
+                Cybersecurity Undergraduate | <span class="text-noir-amber">Digital Forensics & Incident Response (DFIR)</span>
+            </h2>
+            <p class="text-noir-muted max-w-2xl mb-8 leading-relaxed">
+                Dedicated to digital evidence preservation, forensic artifact analysis, incident timeline reconstruction, and NIST-compliant media sanitization at the <strong class="text-white">Faculty of Artificial Intelligence — Cybersecurity Department</strong>.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#research" class="px-6 py-3.5 rounded-xl bg-noir-rose text-white font-bold text-sm hover:bg-violet-500 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Explore Full Research (4 Studies)
+                </a>
+                <a href="#experience" class="px-6 py-3.5 rounded-xl bg-noir-card border border-noir-border text-white font-semibold text-sm hover:border-noir-amber flex items-center gap-2">
+                    <i class="fa-solid fa-award text-noir-amber"></i> Certifications & Experience
+                </a>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-8 text-xs font-mono">
+                <span class="px-3 py-2 rounded-lg bg-noir-card/80 border border-noir-border text-noir-muted"><i class="fa-solid fa-layer-group text-noir-rose mr-2"></i>4 Research Modules</span>
+                <span class="px-3 py-2 rounded-lg bg-noir-card/80 border border-noir-border text-noir-muted"><i class="fa-solid fa-shield-halved text-noir-amber mr-2"></i>Evidence Integrity</span>
+                <span class="px-3 py-2 rounded-lg bg-noir-card/80 border border-noir-border text-noir-muted"><i class="fa-solid fa-magnifying-glass-chart text-noir-rose mr-2"></i>Incident Analysis</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. Profile -->
+    <section id="about" class="py-16 bg-noir-card/45 border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="font-mono text-xs text-noir-rose uppercase">[01] Investigator Profile</span>
+                <h2 class="text-3xl font-bold text-white">Forensic Soundness & Evidence Integrity</h2>
+                <p class="text-sm sm:text-base text-noir-muted leading-relaxed">
+                    Cybersecurity Undergraduate student at the <strong class="text-white">Faculty of Artificial Intelligence, Cybersecurity Department</strong>. Focused on bit-stream forensic imaging, volatile memory inspection, OSINT timeline correlation, and NIST SP 800-88 compliant media disposal.
+                </p>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-noir-bg border border-noir-border p-5 font-mono text-xs space-y-2">
+                <p class="text-noir-rose font-bold border-b border-noir-border pb-2">// INVESTIGATOR_DOSSIER.YAML</p>
+                <p><span class="text-noir-amber">subject:</span> "Shahd Nabil"</p>
+                <p><span class="text-noir-amber">faculty:</span> "Faculty of Artificial Intelligence"</p>
+                <p><span class="text-noir-amber">department:</span> "Cybersecurity Department"</p>
+                <p><span class="text-noir-amber">github:</span> "shahdnabil-dfir"</p>
+                <p><span class="text-noir-amber">focus:</span> "DFIR, SOC Operations & NIST Standards"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. Certifications & Experience -->
+    <section id="experience" class="py-16 border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-end mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-noir-rose uppercase">[02] Credentials & Track Record</span>
+                    <h2 class="text-3xl font-bold text-white mt-1">Certifications & Practical Experience</h2>
+                </div>
+                <button onclick="document.getElementById('cert-modal').classList.remove('hidden');document.getElementById('cert-modal').classList.add('flex')" class="px-4 py-2 rounded-xl bg-noir-card border border-noir-rose/40 text-xs font-mono text-noir-rose cursor-pointer">
+                    + Add New Record
+                </button>
+            </div>
+            <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 03. Full DFIR Research (4 Studies Inside Portfolio) -->
+    <section id="research" class="py-20 bg-noir-card/30 border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-noir-rose uppercase">[03] Digital Forensics Research Deliverables</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Complete Standalone Research Studies</h2>
+                <p class="text-sm text-noir-muted mt-2">Select any of the 4 research modules below to inspect the complete KST matrices, lab SOPs, incident timeline, attack hypotheses, and sanitization certificate.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div id="tabs-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8"></div>
+
+            <!-- Active Study View -->
+            <div id="study-viewer" class="rounded-3xl bg-noir-bg border border-noir-border p-6 sm:p-10 shadow-2xl"></div>
+        </div>
+    </section>
+
+    <!-- 04. Technical Arsenal -->
+    <section id="arsenal" class="py-16 border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="font-mono text-xs text-noir-rose uppercase">[04] Technical Stack</span>
+            <h2 class="text-3xl font-bold text-white mt-1 mb-8">Forensic Tools & Standards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-noir-card border border-noir-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-hard-drive text-noir-rose mr-2"></i>Disk & Memory Forensics</h3>
+                    <p class="text-xs text-noir-muted mb-4">Bit-stream imaging, file carving, RAM dump inspection, and Windows artifact parsing.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">Autopsy</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">FTK Imager</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">The Sleuth Kit</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">Volatility</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border text-noir-rose">SIFT Workstation</span>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-noir-card border border-noir-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-network-wired text-noir-amber mr-2"></i>Network & Investigation</h3>
+                    <p class="text-xs text-noir-muted mb-4">PCAP inspection, OSINT source reliability rating, and timeline correlation.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">Wireshark</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">Timeline Analysis</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">OSINT Verification</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border text-noir-amber">SHA-256 Hashing</span>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-noir-card border border-noir-border">
+                    <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-scale-balanced text-emerald-400 mr-2"></i>Standards & Governance</h3>
+                    <p class="text-xs text-noir-muted mb-4">Workforce competency mapping and certified media disposal guidelines.</p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">NIST NICE Framework</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border">NIST SP 800-88</span>
+                        <span class="px-2.5 py-1 rounded bg-noir-bg border border-noir-border text-teal-300">Chain of Custody</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. Investigation Workflow -->
+    <section id="workflow" class="py-16 bg-noir-card/30 border-b border-noir-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-9">
+                <span class="font-mono text-xs text-noir-rose uppercase">[05] How I Approach an Investigation</span>
+                <h2 class="text-3xl font-bold text-white mt-1">A Clear, Evidence-First Workflow</h2>
+                <p class="text-sm text-noir-muted mt-2 max-w-2xl">A compact overview of the process used to keep forensic work organized, repeatable, and traceable.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-noir-bg border border-noir-border soft-glow"><span class="font-mono text-noir-rose text-xs">STEP 01</span><div class="text-2xl text-noir-rose my-3"><i class="fa-solid fa-box-archive"></i></div><h3 class="font-bold text-white mb-2">Preserve</h3><p class="text-xs text-noir-muted leading-relaxed">Record the source, protect original media, and document every evidence handoff.</p></div>
+                <div class="p-5 rounded-2xl bg-noir-bg border border-noir-border"><span class="font-mono text-noir-amber text-xs">STEP 02</span><div class="text-2xl text-noir-amber my-3"><i class="fa-solid fa-fingerprint"></i></div><h3 class="font-bold text-white mb-2">Verify</h3><p class="text-xs text-noir-muted leading-relaxed">Create forensic copies and compare cryptographic hashes to check integrity.</p></div>
+                <div class="p-5 rounded-2xl bg-noir-bg border border-noir-border"><span class="font-mono text-noir-rose text-xs">STEP 03</span><div class="text-2xl text-noir-rose my-3"><i class="fa-solid fa-magnifying-glass"></i></div><h3 class="font-bold text-white mb-2">Examine</h3><p class="text-xs text-noir-muted leading-relaxed">Review relevant artifacts, correlate timestamps, and test possible explanations.</p></div>
+                <div class="p-5 rounded-2xl bg-noir-bg border border-noir-border"><span class="font-mono text-noir-amber text-xs">STEP 04</span><div class="text-2xl text-noir-amber my-3"><i class="fa-solid fa-file-circle-check"></i></div><h3 class="font-bold text-white mb-2">Report</h3><p class="text-xs text-noir-muted leading-relaxed">Separate confirmed observations from hypotheses and present reproducible findings.</p></div>
+            </div>
+            <div class="mt-5 p-4 rounded-xl border border-noir-rose/30 bg-noir-bg/80 text-xs text-noir-muted"><i class="fa-solid fa-circle-info text-noir-rose mr-2"></i><strong class="text-white">Working principle:</strong> conclusions should be supported by documented artifacts; assumptions must remain clearly labeled as hypotheses.</div>
+        </div>
+    </section>
+
+    <!-- 06. Contact -->
+    <section id="contact" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+            <span class="font-mono text-xs text-noir-rose uppercase">[06] Connect</span>
+            <h2 class="text-3xl font-bold text-white">Get In Touch</h2>
+            <div class="flex justify-center gap-4">
+                <a href="https://www.linkedin.com/" target="_blank" class="px-6 py-3 rounded-xl bg-noir-card border border-noir-border hover:border-noir-amber text-sm font-semibold text-white">
+                    <i class="fa-brands fa-linkedin text-noir-amber mr-2"></i>LinkedIn
+                </a>
+                <a href="https://github.com/" target="_blank" class="px-6 py-3 rounded-xl bg-noir-card border border-noir-border hover:border-noir-rose text-sm font-semibold text-white">
+                    <i class="fa-brands fa-github text-noir-rose mr-2"></i>GitHub
+                </a>
+            </div>
+            <p class="text-xs text-noir-muted font-mono pt-6">Shahd Nabil &copy; 2026 | Digital Forensics & Cybersecurity Portfolio</p>
+        </div>
+    </section>
+
+    <!-- Add Cert Modal -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80">
+        <div class="bg-noir-card border border-noir-border rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-noir-border pb-3">
+                <h3 class="font-mono font-bold text-white text-sm">Add a Portfolio Record</h3>
+                <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="text-noir-muted hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addCert(event)" class="space-y-3 text-sm">
+                <select id="c-type" class="w-full p-2.5 rounded-xl bg-noir-bg border border-noir-border text-white">
+                    <option value="Certification">Certification / Course</option>
+                    <option value="Experience">Practical Experience / Lab</option>
+                </select>
+                <input id="c-title" required placeholder="Title (e.g., eJPT / SOC Analyst Lab)" class="w-full p-2.5 rounded-xl bg-noir-bg border border-noir-border text-white">
+                <input id="c-org" required placeholder="Issuer / Organization" class="w-full p-2.5 rounded-xl bg-noir-bg border border-noir-border text-white">
+                <input id="c-date" required placeholder="Date (e.g., 2026)" class="w-full p-2.5 rounded-xl bg-noir-bg border border-noir-border text-white">
+                <textarea id="c-desc" required rows="2" placeholder="Description..." class="w-full p-2.5 rounded-xl bg-noir-bg border border-noir-border text-white"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-noir-rose text-white font-bold cursor-pointer">Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const creds = [
+            { type: "Experience", title: "Digital Forensics & Incident Response (DFIR) Labs", org: "Faculty of Artificial Intelligence — Cybersecurity Dept.", date: "2025 – 2026", desc: "Executed forensic disk imaging, memory dump analysis, OSINT timeline reconstruction, and NIST SP 800-88 media sanitization." },
+            { type: "Certification", title: "Cybersecurity & Network Defense Fundamentals", org: "Cisco Networking Academy / Self-Paced", date: "2025", desc: "Hands-on packet inspection using Wireshark, endpoint log analysis, and incident triage workflows." },
+            { type: "Certification", title: "SIFT Forensic Workstation & Sleuth Kit Labs", org: "Practical DFIR Track", date: "2025", desc: "CLI disk analysis using mmls, fls, icat, cryptographic SHA-256 verification, and isolated VM lab setup." },
+            { type: "Experience", title: "NIST Cybersecurity Standards & Governance Research", org: "Cybersecurity Department", date: "2026", desc: "Competency mapping via NIST NICE Framework and authoring reproducible forensic Standard Operating Procedures." }
+        ];
+
+        const studies = [
+            {
+                badge: "RESEARCH 01", title: "1. NIST NICE Framework", sub: "Workforce & KST Analysis",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-noir-border pb-4">
+                        <span class="font-mono text-xs text-noir-rose">NIST SP 800-181 // WORKFORCE ANALYSIS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Digital Forensics Workforce Analysis Based on NICE Framework</h3>
+                        <p class="text-xs text-noir-muted mt-1">Official Reference: <a href="https://www.nist.gov/itl/applied-cybersecurity/nice" target="_blank" class="text-noir-amber underline">nist.gov/itl/applied-cybersecurity/nice</a></p>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed"><strong>1. Framework Overview:</strong> The NIST NICE Workforce Framework standardizes cybersecurity roles using Work Roles mapped to specific <strong>Knowledge (K)</strong>, <strong>Skills (S)</strong>, and <strong>Tasks (T)</strong> statements (KSTs) to eliminate job-title ambiguity and guide competency development.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-amber block mb-1">1. Digital Forensics Analyst (IN-FOR-002)</strong>Acquires bit-stream forensic images, recovers deleted file system artifacts, analyzes memory/registry logs, and preserves Chain of Custody.</div>
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-amber block mb-1">2. Cyber Defense Incident Responder (PR-CIR-001)</strong>Performs live incident triage, captures volatile RAM and PCAPs, identifies attacker TTPs, and executes containment.</div>
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-amber block mb-1">3. Cyber Crime Investigator (IN-INV-001)</strong>Plans multi-source digital investigations, evaluates OSINT/log credibility, and compiles legally admissible evidence reports.</div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-rose font-mono">
+                                <tr><th class="p-3">Work Role</th><th class="p-3">Knowledge (K)</th><th class="p-3">Skills (S)</th><th class="p-3">Tasks (T)</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">Digital Forensics Analyst (IN-FOR-002)</td><td class="p-3">K0060: OS & file systems (NTFS/ext4)<br>K0120: Evidence preservation rules</td><td class="p-3">S0047: Preserving evidence integrity<br>S0071: Bit-stream forensic imaging</td><td class="p-3">T0103: Acquire forensic disk images<br>T0179: Analyze timeline & registry artifacts</td></tr>
+                                <tr><td class="p-3 font-bold text-white">Incident Responder (PR-CIR-001)</td><td class="p-3">K0042: Incident handling procedures<br>K0161: Volatile memory structures</td><td class="p-3">S0054: Collecting volatile RAM/PCAPs<br>S0078: Identifying attacker IOCs</td><td class="p-3">T0023: Perform live host triage<br>T0164: Reconstruct attack vectors</td></tr>
+                                <tr><td class="p-3 font-bold text-white">Cyber Crime Investigator (IN-INV-001)</td><td class="p-3">K0115: Cyber laws & privacy ethics<br>K0132: Chain of custody standards</td><td class="p-3">S0066: Evaluating source reliability<br>S0121: Multi-source evidence correlation</td><td class="p-3">T0041: Draft evidence acquisition plans<br>T0145: Maintain chain of custody logs</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-rose block mb-1">Entry-Level vs. Lab Experience:</strong><strong>Entry-Level Essentials:</strong> OS architecture, file systems, SHA-256 hashing, TCP/IP basics, and technical reporting.<br><strong>Requires Lab Practice:</strong> Hardware write-blocking, Volatility RAM analysis, Windows Registry/Prefetch parsing, and file carving.</div>
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-amber block mb-1">Legal Admissibility & Certifications:</strong><strong>Legal Skills:</strong> Unbroken Chain of Custody, working only on verified copies, and separating facts from assumptions.<br><strong>Key Certifications:</strong> CompTIA Security+, GIAC GCFE, EC-Council CHFI, and EnCase EnCE.</div>
+                    </div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 02", title: "2. Forensic Lab Design", sub: "SOP & Environment Manual",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-noir-border pb-4">
+                        <span class="font-mono text-xs text-noir-amber">PRACTICAL LAB SOP // DISK & FILE SYSTEM FORENSICS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Digital Forensics Laboratory Instruction & Environment Design</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-amber block mb-1">1. Investigation Scenario:</strong>An employee is suspected of copying confidential R&D spreadsheets to an external USB drive prior to resignation and deleting the local files. Investigators examine <code>suspect_drive.E01</code> to prove staging, USB transfer, and deletion.</div>
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border"><strong class="text-noir-rose block mb-1">2. Lab Requirements & Isolation:</strong>Isolated SIFT Workstation & Windows VM (Host-Only network, zero internet), Read-Only Evidence Volume, FTK Imager, Autopsy, The Sleuth Kit, and Registry Explorer.</div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-rose font-mono">
+                                <tr><th class="p-3">Step</th><th class="p-3">Procedure & Commands</th><th class="p-3">Verification & Expected Output</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">1. Hash Verification</td><td class="p-3 font-mono">sha256sum suspect_drive.E01<br>ftkimager --verify suspect_drive.E01</td><td class="p-3">Confirms image digest matches intake Chain of Custody log.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">2. Partition Mapping</td><td class="p-3 font-mono">mmls suspect_drive.E01<br>fls -r -p -o 2048 suspect_drive.E01</td><td class="p-3">Locates NTFS partition at sector 2048 and lists deleted entries.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">3. Recycle Bin & Carving</td><td class="p-3">Inspect <code>$Recycle.Bin</code> (<code>$I</code> & <code>$R</code> files) in Autopsy.</td><td class="p-3">Recovers deleted file + exact deletion timestamp from <code>$I</code> metadata.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">4. USB & LNK Correlation</td><td class="p-3">Examine <code>SYSTEM\Enum\USBSTOR</code> and user <code>Recent\*.lnk</code>.</td><td class="p-3">Proves USB device insertion 12 minutes before file deletion.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 rounded-xl bg-noir-card border border-noir-amber/40 text-xs text-gray-300"><strong class="text-noir-amber font-mono">PEER-VALIDATION IMPROVEMENT:</strong> Independent peer testing highlighted missing instructions on identifying NTFS partition offsets before running CLI Sleuth Kit tools; updated SOP to mandate <code>mmls</code> first.</div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 03 (30%)", title: "3. 6th of October Incident", sub: "Case Investigation (30%)",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-noir-border pb-4">
+                        <span class="font-mono text-xs text-noir-amber">CASE INVESTIGATION (30% WEIGHT) // OSINT & HYPOTHESIS ANALYSIS</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Forensic Investigation: 6th of October District Advertising Incident</h3>
+                        <p class="text-xs text-noir-muted mt-1">Strict adherence to verified public reports; zero fabricated details and zero unauthorized system interaction.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-amber font-mono">
+                                <tr><th class="p-3">Source ID</th><th class="p-3">Source Type</th><th class="p-3">Obtained Information</th><th class="p-3">Reliability</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-mono text-noir-rose">S01</td><td class="p-3">Public Eyewitness Videos</td><td class="p-3">Visual proof of unauthorized content displayed on an outdoor screen in 6th of October District.</td><td class="p-3 text-emerald-300">Medium-High</td></tr>
+                                <tr><td class="p-3 font-mono text-noir-rose">S02</td><td class="p-3">Verified Local Press Reports</td><td class="p-3">Corroborated location, public reporting window, and immediate disconnection of the display.</td><td class="p-3 text-emerald-300">High</td></tr>
+                                <tr><td class="p-3 font-mono text-noir-rose">S03</td><td class="p-3">Official Authority Statements</td><td class="p-3">Confirmed administrative shutdown of the screen and launch of formal investigation.</td><td class="p-3 text-emerald-300">High</td></tr>
+                                <tr><td class="p-3 font-mono text-noir-rose">S04</td><td class="p-3">Unverified Social Commentary</td><td class="p-3">Unsubstantiated attribution claims lacking technical proof (excluded from facts).</td><td class="p-3 text-red-300">Low</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-rose font-mono">
+                                <tr><th class="p-3">Evidence ID</th><th class="p-3">Target System</th><th class="p-3">Forensic Artifacts</th><th class="p-3">Acquisition & Chain of Custody</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-mono">EV-01</td><td class="p-3 font-bold text-white">Advertising CMS Server</td><td class="p-3">Auth logs, upload audit trail, playlist DB</td><td class="p-3">Authorized logical snapshot + SHA-256 hash</td></tr>
+                                <tr><td class="p-3 font-mono">EV-02</td><td class="p-3 font-bold text-white">Display Media Controller</td><td class="p-3">Local storage image, cached media, <code>USBSTOR</code></td><td class="p-3">Hardware write-blocked <code>.E01</code> image + CoC log</td></tr>
+                                <tr><td class="p-3 font-mono">EV-03</td><td class="p-3 font-bold text-white">Router / 4G-LTE Modem</td><td class="p-3">Firewall logs, inbound VPN/RDP/VNC sessions</td><td class="p-3">Read-only syslog export synced to UTC NTP</td></tr>
+                                <tr><td class="p-3 font-mono">EV-04</td><td class="p-3 font-bold text-white">Surrounding CCTV</td><td class="p-3">Footage of physical cabinet & maintenance port</td><td class="p-3">Native DVR export + SHA-256 verification</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border space-y-2">
+                            <strong class="text-noir-amber font-mono block">INCIDENT TIMELINE</strong>
+                            <p><strong>T1 (Pre-Incident — Medium):</strong> Unauthorized media pushed to controller queue.</p>
+                            <p><strong>T2 (Active Display — High):</strong> Anomalous ad visible publicly on screen (S01, S02).</p>
+                            <p><strong>T3 (Public Report — High):</strong> Citizens record & share footage online (S01).</p>
+                            <p><strong>T4 (Containment — High):</strong> Authorities cut power/network feed & open inquiry (S03).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-noir-card border border-noir-border space-y-2">
+                            <strong class="text-noir-rose font-mono block">3 TECHNICAL HYPOTHESES (UNCONFIRMED)</strong>
+                            <p><strong>H1 (CMS Credential Compromise):</strong> Exposed admin panel or weak credentials used to upload media (verify via CMS IP logs).</p>
+                            <p><strong>H2 (Controller Remote Exposure):</strong> Unpatched VNC/RDP/API exposed on cellular modem (verify via router NAT logs).</p>
+                            <p><strong>H3 (Physical USB / Insider Error):</strong> Local maintenance port access or operator playlist error (verify via CCTV & <code>USBSTOR</code>).</p>
+                        </div>
+                    </div>
+                </div>`
+            },
+            {
+                badge: "RESEARCH 04", title: "4. NIST SP 800-88 Sanitization", sub: "Media Disposal & Cert",
+                content: `
+                <div class="space-y-6">
+                    <div class="border-b border-noir-border pb-4">
+                        <span class="font-mono text-xs text-teal-300">NIST SP 800-88 REV. 1 // MEDIA SANITIZATION</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">Storage Media Sanitization & Certification</h3>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-amber font-mono">
+                                <tr><th class="p-3">Method</th><th class="p-3">Mechanism & Reuse</th><th class="p-3">Technical Limitations</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">Clear</td><td class="p-3">Logical overwrite of addressable sectors (e.g., 1-pass zero fill); media remains reusable.</td><td class="p-3">Cannot reach remapped bad sectors or SSD wear-leveling blocks.</td></tr>
+                                <tr><td class="p-3 font-bold text-noir-rose">Purge</td><td class="p-3">Firmware/cryptographic erasure (ATA Secure Erase / NVMe Sanitize); prevents lab recovery.</td><td class="p-3">Requires controller support; ineffective if hardware controller is damaged.</td></tr>
+                                <tr><td class="p-3 font-bold text-red-400">Destroy</td><td class="p-3">Physical shredding, pulverization, or incineration; zero reuse possible.</td><td class="p-3">Destroys hardware asset value; requires physical disposal safety.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-noir-border">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-noir-card text-noir-rose font-mono">
+                                <tr><th class="p-3">Device</th><th class="p-3">Selected Method</th><th class="p-3">NIST SP 800-88 Technical Justification</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-noir-border text-gray-300">
+                                <tr><td class="p-3 font-bold text-white">1. Magnetic HDD (WD 500GB)</td><td class="p-3 font-mono text-noir-amber font-bold">CLEAR</td><td class="p-3">Direct LBA-to-sector mapping allows full zero-overwrite (<code>dd</code>) for safe internal lab reuse.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">2. SATA SSD (Samsung 256GB)</td><td class="p-3 font-mono text-noir-rose font-bold">PURGE</td><td class="p-3">NAND wear-leveling requires firmware <strong>ATA Secure Erase</strong> to clear over-provisioned flash blocks.</td></tr>
+                                <tr><td class="p-3 font-bold text-white">3. USB Flash Drive (16GB)</td><td class="p-3 font-mono text-red-400 font-bold">DESTROY</td><td class="p-3">Consumer USB controllers lack firmware Purge commands; physical destruction guarantees zero remnant data.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="rounded-2xl bg-noir-card border-2 border-noir-rose/50 p-5 space-y-3 text-xs font-mono">
+                        <div class="flex justify-between items-center border-b border-noir-border pb-2">
+                            <strong class="text-white text-sm">CERTIFICATE OF MEDIA SANITIZATION (NIST SP 800-88)</strong>
+                            <span class="text-noir-rose">ID: SAN-2026-088-02</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div><span class="text-noir-muted block">DEVICE:</span>Samsung 870 EVO 256GB SSD</div>
+                            <div><span class="text-noir-muted block">SERIAL:</span>S625NJ0R841920Y (Test Drive)</div>
+                            <div><span class="text-noir-muted block">METHOD:</span><span class="text-noir-rose">PURGE (ATA Secure Erase)</span></div>
+                            <div><span class="text-noir-muted block">TOOL:</span>hdparm v9.65 (SIFT Linux)</div>
+                            <div><span class="text-noir-muted block">VERIFICATION:</span>0x00 Sector Read + SHA-256</div>
+                            <div><span class="text-noir-muted block">OPERATOR:</span>Shahd Nabil</div>
+                        </div>
+                    </div>
+                </div>`
+            }
+        ];
+
+        let activeIdx = 0;
+
+        function renderCreds() {
+            let list = creds;
+            try { const s = localStorage.getItem('shahd_creds_v2'); if (s) list = JSON.parse(s); } catch(e){}
+            document.getElementById('cert-grid').innerHTML = list.map(c => `
+                <div class="p-5 rounded-2xl bg-noir-card border border-noir-border">
+                    <div class="flex justify-between text-xs font-mono mb-2">
+                        <span class="text-noir-rose">${c.type.toUpperCase()}</span>
+                        <span class="text-noir-muted">${c.date}</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">${c.title}</h3>
+                    <p class="font-mono text-xs text-noir-amber mb-2">${c.org}</p>
+                    <p class="text-xs text-gray-300 leading-relaxed">${c.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function addCert(e) {
+            e.preventDefault();
+            let list = [...creds];
+            try { const s = localStorage.getItem('shahd_creds_v2'); if (s) list = JSON.parse(s); } catch(err){}
+            list.unshift({
+                type: document.getElementById('c-type').value,
+                title: document.getElementById('c-title').value,
+                org: document.getElementById('c-org').value,
+                date: document.getElementById('c-date').value,
+                desc: document.getElementById('c-desc').value
+            });
+            try { localStorage.setItem('shahd_creds_v2', JSON.stringify(list)); } catch(err){}
+            renderCreds();
+            e.target.reset();
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        function renderStudies() {
+            document.getElementById('tabs-bar').innerHTML = studies.map((s, i) => `
+                <button onclick="activeIdx=${i};renderStudies()" class="p-4 rounded-2xl border text-left transition-all cursor-pointer ${i === activeIdx ? 'bg-noir-rose/15 border-noir-rose text-white' : 'bg-noir-bg border-noir-border text-noir-muted hover:text-white'}">
+                    <span class="font-mono text-[11px] block ${i === activeIdx ? 'text-noir-rose' : 'text-noir-amber'}">${s.badge}</span>
+                    <strong class="text-sm block mt-0.5">${s.title}</strong>
+                    <span class="font-mono text-[11px] opacity-75">${s.sub}</span>
+                </button>
+            `).join('');
+            document.getElementById('study-viewer').innerHTML = studies[activeIdx].content;
+        }
+
+        window.onload = function() { renderCreds(); renderStudies(); };
+    </script>
+</body>
+</html>
